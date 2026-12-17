@@ -1,12 +1,45 @@
-// Authentic Jujutsu Kaisen Black-Flash-style jagged spatial lightning burst
-// erupting from inside the black hole shadow: asymmetric whip-sharp pitch-black
-// lightning bolts tearing past the photon ring, zero-blue hyper-saturated
-// blood-crimson & fiery scarlet glowing rims, irregular shattered shards,
-// and a violent asymmetrical impact flash core.
+// Path-aligned 100% ASCII Black Flash lightning erupting from the black hole shadow.
+// Matches the exact typographic scale and fiery optical bloom of the ASCII black hole:
+// bold, cleanly spaced, non-alphabetic ASCII symbols (# % @ = / \ | < > ^ v * + x)
+// with pitch-black interiors and searing blood-crimson / fiery-scarlet glowing rims.
 
 interface Pt {
   x: number;
   y: number;
+}
+
+interface BoltSample {
+  x: number;
+  y: number;
+  u: number;
+  size: number;
+  glyph: number;
+  hero: boolean;
+  glint: boolean;
+}
+
+interface SparkGlyph {
+  x: number;
+  y: number;
+  size: number;
+  glyph: number;
+  row: number;
+  alpha: number;
+}
+
+interface ShardGlyph {
+  x: number;
+  y: number;
+  size: number;
+  glyph: number;
+  hot: boolean;
+}
+
+interface AsciiFlashFrame {
+  coreSamples: BoltSample[];
+  auraGlyphs: SparkGlyph[];
+  centerGlyphs: SparkGlyph[];
+  shards: ShardGlyph[];
 }
 
 function mulberry32(seed: number) {
@@ -20,30 +53,101 @@ function mulberry32(seed: number) {
   };
 }
 
-interface BoltGeom {
-  spine: Pt[];
-  poly: Pt[];
-  glints: Pt[];
-  hero: boolean;
+// Pure symbolic ASCII lightning ramp (NO alphabetic letters like N/Z!)
+// Extra padding inside 44x52 cells allows a rich baked scarlet bloom halo around every glyph.
+const RAMP = '.:;+-=*x%#@/\\|<>^v';
+const GW = 44;
+const GH = 52;
+const atlas = document.createElement('canvas');
+atlas.width = GW * RAMP.length;
+atlas.height = GH * 6;
+const pen = atlas.getContext('2d')!;
+pen.font = '900 32px monospace';
+pen.textAlign = 'center';
+pen.textBaseline = 'middle';
+pen.lineJoin = 'round';
+
+// Rows 0..3: pure zero-blue glowing additive ASCII glyphs (blood-crimson -> scarlet -> fiery orange -> gold-white)
+const GLOW_ROWS: Array<[string, string, number]> = [
+  ['#cc0a00', '#990000', 8],  // row 0: deep blood-crimson crackle
+  ['#ff1e00', '#ff1200', 10], // row 1: searing pure scarlet rim
+  ['#ff7300', '#ff3b00', 10], // row 2: fiery black-hole orange hot edge
+  ['#fff3cc', '#ff6e00', 12], // row 3: incandescent gold-white core flare
+];
+GLOW_ROWS.forEach(([col, glow, blur], row) => {
+  pen.save();
+  pen.fillStyle = col;
+  pen.shadowColor = glow;
+  pen.shadowBlur = blur;
+  [...RAMP].forEach((ch, i) => {
+    pen.fillText(ch, i * GW + GW / 2, row * GH + GH / 2);
+  });
+  pen.restore();
+});
+
+// Row 4 & 5: BLACK FLASH SIGNATURE GLYPHS — pitch-black ASCII symbol wrapped in blazing crimson bloom!
+const RIM_SPECS: Array<[number, string, string, string, number]> = [
+  [4, '#ff1800', '#ff3800', '#ff1200', 6.8], // pure blood-crimson glowing outline + pitch-black center
+  [5, '#ff4500', '#ffa028', '#ff2a00', 6.2], // fiery scarlet-orange glowing outline near impact core
+];
+for (const [row, outerRim, innerRim, shadowCol, lw] of RIM_SPECS) {
+  [...RAMP].forEach((ch, i) => {
+    const cx = i * GW + GW / 2;
+    const cy = row * GH + GH / 2;
+    // Blazing crimson neon-plasma outer halo baked into the glyph cell
+    pen.save();
+    pen.shadowColor = shadowCol;
+    pen.shadowBlur = 11;
+    pen.strokeStyle = outerRim;
+    pen.lineWidth = lw;
+    pen.strokeText(ch, cx, cy);
+    pen.restore();
+
+    // Crisp hot inner rim
+    pen.strokeStyle = innerRim;
+    pen.lineWidth = lw * 0.44;
+    pen.strokeText(ch, cx, cy);
+
+    // Solid pitch-black void interior — unmistakable Black Flash inverted luminance!
+    pen.fillStyle = '#020000';
+    pen.fillText(ch, cx, cy);
+  });
 }
 
-// Build an aggressive, whip-sharp jagged lightning ribbon tapering cleanly to a 0-width needle tip
-function makeBolt(
+function ci(ch: string): number {
+  const idx = RAMP.indexOf(ch);
+  return idx >= 0 ? idx : 0;
+}
+
+// Pick varied, bold symbolic ASCII characters matching the segment angle (never consecutive identical letters!)
+function boltChar(angle: number, stepIdx: number, u: number, r: number): number {
+  if (u > 0.84) return ci(r > 0.5 ? '*' : r > 0.25 ? '^' : '+');
+  // Alternate between heavy lightning-mass symbols and directional slash/angle symbols to avoid zipper repeats
+  if (stepIdx % 2 === 0 && r > 0.32) {
+    return ci(r > 0.78 ? '#' : r > 0.54 ? '%' : 'x');
+  }
+  const a = ((angle % Math.PI) + Math.PI) % Math.PI;
+  if (a < 0.36 || a > Math.PI - 0.36) return ci(r > 0.45 ? '=' : r > 0.2 ? '<' : '>');
+  if (a > Math.PI * 0.5 - 0.36 && a < Math.PI * 0.5 + 0.36) return ci(r > 0.5 ? '|' : r > 0.25 ? '^' : 'v');
+  if (a < Math.PI * 0.5) return ci(r > 0.3 ? '\\' : '>');
+  return ci(r > 0.3 ? '/' : '<');
+}
+
+function emitBolt(
+  coreOut: BoltSample[],
+  auraOut: SparkGlyph[],
   startX: number,
   startY: number,
   angle: number,
   length: number,
-  baseWidth: number,
+  baseSize: number,
   segs: number,
   seed: number,
   curveBias: number,
   hero: boolean,
-): BoltGeom {
+): Pt[] {
   const rand = mulberry32(seed);
-  const spine: Pt[] = [{ x: startX, y: startY }];
-  const widths: number[] = [baseWidth];
-  const glints: Pt[] = [];
-
+  const pts: Pt[] = [{ x: startX, y: startY }];
   let curAngle = angle;
   let px = startX;
   let py = startY;
@@ -52,354 +156,260 @@ function makeBolt(
   for (let i = 1; i <= segs; i++) {
     const u = i / segs;
     const zigSign = (i % 2 === 0 ? 1 : -1) * (rand() > 0.16 ? 1 : -1);
-    const kink = zigSign * (0.3 + rand() * 0.52) * (1 - u * 0.25) + curveBias * 0.11;
+    const kink = zigSign * (0.34 + rand() * 0.52) * (1 - u * 0.22) + curveBias * 0.11;
     const segAngle = curAngle + kink;
-    const d = stepLen * (0.76 + rand() * 0.52);
+    const d = stepLen * (0.76 + rand() * 0.5);
     px += Math.cos(segAngle) * d;
     py += Math.sin(segAngle) * d;
-    spine.push({ x: px, y: py });
+    pts.push({ x: px, y: py });
+    curAngle = angle + (segAngle - angle) * 0.36 + curveBias * u * 0.35;
+  }
 
-    // Aggressive razor-whip taper to 0 at tip, with sudden ink-wedge barbs along the mid-shaft
-    const taper = i === segs ? 0 : Math.pow(1 - u, 1.48);
-    const barb = i > 1 && i < segs - 1 && rand() > 0.6 ? 1.68 : 1.0;
-    widths.push(i === segs ? 0 : Math.max(0.06, baseWidth * taper * barb * (0.7 + rand() * 0.48)));
+  let totalLen = 0;
+  const segLens: number[] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const l = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].y - pts[i].y);
+    segLens.push(l);
+    totalLen += l;
+  }
 
-    if (hero && i >= 2 && i <= segs - 2 && rand() > 0.56) {
-      glints.push({ x: px, y: py });
+  let acc = 0;
+  let stepIdx = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i];
+    const p1 = pts[i + 1];
+    const l = segLens[i] || 1;
+    const ang = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+    const nx = -(p1.y - p0.y) / l;
+    const ny = (p1.x - p0.x) / l;
+
+    let s = 0;
+    while (s < l) {
+      const u = Math.min(1, (acc + s) / (totalLen || 1));
+      // Bold, legible ASCII scale matching the black hole's 5x6.7 glyphs — NO hairline stippling!
+      const minSize = hero ? 3.8 : 3.2;
+      const size = Math.max(minSize, baseSize * (1 - u * 0.44));
+      const tFrac = s / l;
+      const x = p0.x + (p1.x - p0.x) * tFrac;
+      const y = p0.y + (p1.y - p0.y) * tFrac;
+      const r = rand();
+
+      coreOut.push({
+        x,
+        y,
+        u,
+        size,
+        glyph: boltChar(ang, stepIdx, u, r),
+        hero,
+        glint: hero && s === 0 && i >= 2 && i <= pts.length - 2 && r > 0.45,
+      });
+
+      // Sparse, crisp glowing crimson/orange ASCII sparks licking off the jagged bolt flanks
+      if (r > (hero ? 0.54 : 0.7)) {
+        const side = rand() > 0.5 ? 1 : -1;
+        const spread = size * (0.52 + rand() * 0.42);
+        const sparkSet = '*+x:/\\^v';
+        auraOut.push({
+          x: x + nx * side * spread,
+          y: y + ny * side * spread,
+          size: Math.max(2.6, size * (0.58 + rand() * 0.24)),
+          glyph: ci(sparkSet[Math.floor(rand() * sparkSet.length)]),
+          row: u < 0.38 && rand() > 0.4 ? 2 : 1,
+          alpha: (0.94 - u * 0.34) * (0.75 + rand() * 0.25),
+        });
+      }
+
+      stepIdx++;
+      // Clean typographic rhythm so every individual ASCII character stays crisp and separated!
+      s += size * 0.62;
     }
-    curAngle = angle + (segAngle - angle) * 0.36 + curveBias * u * 0.38;
+    acc += l;
   }
 
-  const left: Pt[] = [];
-  const right: Pt[] = [];
-  for (let i = 0; i < spine.length - 1; i++) {
-    const pPrev = spine[Math.max(0, i - 1)];
-    const pNext = spine[Math.min(spine.length - 1, i + 1)];
-    const dx = pNext.x - pPrev.x;
-    const dy = pNext.y - pPrev.y;
-    const len = Math.hypot(dx, dy) || 1;
-    const nx = -dy / len;
-    const ny = dx / len;
-    const half = widths[i] * 0.5;
-    left.push({ x: spine[i].x + nx * half, y: spine[i].y + ny * half });
-    right.push({ x: spine[i].x - nx * half, y: spine[i].y - ny * half });
-  }
-
-  const tip = spine[spine.length - 1];
-  const poly: Pt[] = [...left, tip, ...right.reverse()];
-  return { spine, poly, glints, hero };
+  return pts;
 }
 
-interface FlashFrame {
-  corePoly: Pt[];
-  impactRupture: Pt[];
-  bolts: BoltGeom[];
-  shards: Array<{ pts: Pt[]; hot: boolean }>;
-  streaks: Array<{ x0: number; y0: number; x1: number; y1: number; w: number; hot: boolean }>;
-}
+// 4 dominant space-tearing ASCII Black Flash bolts + 4 erratic crackling tendrils (clean silhouette, zero spiderweb clutter!)
+const HERO_ANGLES = [-2.26, -0.7, 0.46, 2.34];
+const MINOR_ANGLES = [-1.48, -0.1, 1.32, 2.94];
 
-// Violent asymmetric impact vectors — 4 space-tearing hero bolts decisively slash PAST the 43.8 photon ring!
-const HERO_ANGLES = [-2.28, -0.74, 0.48, 2.34];
-const MINOR_ANGLES = [-2.92, -1.52, -0.14, 1.15, 1.78, 2.84];
-
-const FRAMES: FlashFrame[] = Array.from({ length: 4 }, (_, fIdx) => {
-  const rand = mulberry32(31973 + fIdx * 4817);
-  const bolts: BoltGeom[] = [];
+const FRAMES: AsciiFlashFrame[] = Array.from({ length: 4 }, (_, fIdx) => {
+  const rand = mulberry32(91813 + fIdx * 6247);
+  const coreSamples: BoltSample[] = [];
+  const auraGlyphs: SparkGlyph[] = [];
+  const centerGlyphs: SparkGlyph[] = [];
+  const shards: ShardGlyph[] = [];
 
   HERO_ANGLES.forEach((baseA, i) => {
     const angle = baseA + (rand() - 0.5) * 0.24;
-    // Account for zigzag path shortening: length 68-82 reaches radial ~54-66, decisively piercing the 43.8 ring!
-    const len = i === 0 || i === 2 ? 72 + rand() * 11 : 60 + rand() * 10;
-    const width = 2.9 + rand() * 1.15;
-    const curve = (i % 2 === 0 ? 1 : -1) * (0.35 + rand() * 0.45);
-
-    const main = makeBolt(
-      Math.cos(angle) * 1.1,
-      Math.sin(angle) * 1.1,
+    const len = i === 0 || i === 2 ? 70 + rand() * 10 : 58 + rand() * 9;
+    const baseSize = 6.6 + rand() * 0.8;
+    const curve = (i % 2 === 0 ? 1 : -1) * (0.34 + rand() * 0.38);
+    const pts = emitBolt(
+      coreSamples,
+      auraGlyphs,
+      Math.cos(angle) * 3.0,
+      Math.sin(angle) * 3.0,
       angle,
       len,
-      width,
-      10,
+      baseSize,
+      9,
       3000 + fIdx * 313 + i * 59,
       curve,
       true,
     );
-    bolts.push(main);
 
-    for (let fk = 0; fk < 2; fk++) {
-      const idx = Math.min(main.spine.length - 3, 2 + fk * 3);
-      const origin = main.spine[idx];
+    // 1–2 bold jagged forks off each dominant bolt
+    const forks = i % 2 === 0 ? 2 : 1;
+    for (let fk = 0; fk < forks; fk++) {
+      const origin = pts[Math.min(pts.length - 3, 2 + fk * 3)];
       const side = (fk + i) % 2 === 0 ? 1 : -1;
-      const forkAngle = angle + side * (0.42 + rand() * 0.58);
-      const forkLen = len * (0.3 + rand() * 0.24);
-      const fork = makeBolt(
+      emitBolt(
+        coreSamples,
+        auraGlyphs,
         origin.x,
         origin.y,
-        forkAngle,
-        forkLen,
-        width * 0.44,
-        5,
+        angle + side * (0.46 + rand() * 0.52),
+        len * (0.34 + rand() * 0.22),
+        baseSize * 0.72,
+        4,
         6000 + fIdx * 401 + i * 71 + fk * 29,
-        side * 0.55,
+        side * 0.45,
         false,
       );
-      bolts.push(fork);
-
-      if (fk === 0 && fork.spine.length > 3) {
-        const subOrig = fork.spine[2];
-        bolts.push(
-          makeBolt(
-            subOrig.x,
-            subOrig.y,
-            forkAngle - side * (0.5 + rand() * 0.45),
-            forkLen * 0.48,
-            width * 0.22,
-            4,
-            8000 + fIdx * 211 + i * 37,
-            -side * 0.35,
-            false,
-          ),
-        );
-      }
     }
   });
 
   MINOR_ANGLES.forEach((baseA, i) => {
-    const angle = baseA + (rand() - 0.5) * 0.36;
-    const len = 24 + rand() * 22;
-    const width = 1.25 + rand() * 0.7;
-    const main = makeBolt(
-      Math.cos(angle) * 1.4,
-      Math.sin(angle) * 1.4,
+    const angle = baseA + (rand() - 0.5) * 0.32;
+    const len = 26 + rand() * 18;
+    const baseSize = 4.9 + rand() * 0.7;
+    emitBolt(
+      coreSamples,
+      auraGlyphs,
+      Math.cos(angle) * 3.2,
+      Math.sin(angle) * 3.2,
       angle,
       len,
-      width,
-      6,
+      baseSize,
+      5,
       11000 + fIdx * 277 + i * 43,
-      (rand() - 0.5) * 0.9,
+      (rand() - 0.5) * 0.8,
       false,
     );
-    bolts.push(main);
-
-    if (rand() > 0.28 && main.spine.length > 3) {
-      const origin = main.spine[2];
-      const side = i % 2 === 0 ? 1 : -1;
-      bolts.push(
-        makeBolt(
-          origin.x,
-          origin.y,
-          angle + side * (0.45 + rand() * 0.5),
-          len * (0.38 + rand() * 0.26),
-          width * 0.42,
-          4,
-          14000 + fIdx * 191 + i * 61,
-          side * 0.45,
-          false,
-        ),
-      );
-    }
   });
 
-  // Shattered asymmetrical pitch-black void epicenter
-  const corePoly: Pt[] = [];
-  const spikes = 18;
-  for (let i = 0; i < spikes; i++) {
-    const a = (i / spikes) * Math.PI * 2 + (rand() - 0.5) * 0.26;
-    const r = i % 2 === 0 ? 4.2 + rand() * 6.4 : 1.1 + rand() * 1.5;
-    corePoly.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+  // Clean, punchy incandescent ASCII rupture burst at the exact impact point
+  centerGlyphs.push({ x: 0, y: 0, size: 7.4, glyph: ci('*'), row: 3, alpha: 1 });
+  centerGlyphs.push({ x: 0, y: 0, size: 5.8, glyph: ci('@'), row: 3, alpha: 0.92 });
+  const coreRing = ['#', '*', '+', 'x', '/', '\\'];
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + (rand() - 0.5) * 0.35;
+    const dist = i % 2 === 0 ? 4.4 + rand() * 2.8 : 2.6 + rand() * 1.4;
+    centerGlyphs.push({
+      x: Math.cos(a) * dist,
+      y: Math.sin(a) * dist,
+      size: i % 2 === 0 ? 4.6 : 3.8,
+      glyph: ci(coreRing[i % coreRing.length]),
+      row: dist < 4.2 ? 3 : 2,
+      alpha: 0.94,
+    });
   }
 
-  // Chaotic, jagged asymmetrical spatial rupture flash (replaces tidy 4-point cross sparkle!)
-  const impactRupture: Pt[] = [];
-  const ruptureSpikes = 14;
-  for (let i = 0; i < ruptureSpikes; i++) {
-    const a = (i / ruptureSpikes) * Math.PI * 2 + (rand() - 0.5) * 0.34;
-    const bigSpike = i % 2 === 0;
-    const r = bigSpike
-      ? (i % 4 === 0 ? 7.6 + rand() * 5.2 : 3.4 + rand() * 3.8)
-      : 0.7 + rand() * 0.9;
-    impactRupture.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
-  }
-
-  // Splintered, jagged irregular dark shrapnel shards (stretched slivers, NOT tidy triangles)
-  const shards: Array<{ pts: Pt[]; hot: boolean }> = [];
-  for (let i = 0; i < 24; i++) {
+  // Crisp crimson-outlined pitch-black ASCII shrapnel shards flying radially outward
+  const shardSet = '^v<>/\\#%';
+  for (let i = 0; i < 16; i++) {
     const a = rand() * Math.PI * 2;
-    const dist = 11 + rand() * 38;
-    const cx = Math.cos(a) * dist;
-    const cy = Math.sin(a) * dist;
-    const len = 1.6 + rand() * 3.4;
-    const wid = 0.45 + rand() * 1.05;
-    const rot = a + (rand() - 0.5) * 0.7;
-    const cR = Math.cos(rot), sR = Math.sin(rot);
-    const local: Pt[] = [
-      { x: len * 0.85, y: (rand() - 0.5) * wid * 0.4 },
-      { x: len * 0.1, y: wid * (0.7 + rand() * 0.6) },
-      { x: -len * 0.65, y: wid * (0.1 + rand() * 0.35) },
-      { x: -len * 0.25, y: -wid * (0.65 + rand() * 0.55) },
-    ];
+    const dist = 14 + rand() * 36;
     shards.push({
-      pts: local.map((p) => ({ x: cx + p.x * cR - p.y * sR, y: cy + p.x * sR + p.y * cR })),
+      x: Math.cos(a) * dist,
+      y: Math.sin(a) * dist,
+      size: 3.4 + rand() * 1.6,
+      glyph: ci(shardSet[Math.floor(rand() * shardSet.length)]),
       hot: i % 3 === 0,
     });
   }
 
-  // Intense radial needle spark streaks shooting outward across the event horizon
-  const streaks: Array<{ x0: number; y0: number; x1: number; y1: number; w: number; hot: boolean }> = [];
-  for (let i = 0; i < 36; i++) {
-    const a = rand() * Math.PI * 2;
-    const r0 = 7 + rand() * 30;
-    const len = 3.2 + rand() * 9.5;
-    streaks.push({
-      x0: Math.cos(a) * r0,
-      y0: Math.sin(a) * r0,
-      x1: Math.cos(a) * (r0 + len),
-      y1: Math.sin(a) * (r0 + len),
-      w: 0.28 + rand() * 0.48,
-      hot: i % 4 === 0,
-    });
-  }
-
-  return { corePoly, impactRupture, bolts, shards, streaks };
+  return { coreSamples, auraGlyphs, centerGlyphs, shards };
 });
-
-function tracePoly(c: CanvasRenderingContext2D, pts: Pt[]) {
-  if (!pts.length) return;
-  c.beginPath();
-  c.moveTo(pts[0].x, pts[0].y);
-  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
-  c.closePath();
-}
 
 export function stellar(c: CanvasRenderingContext2D, t: number, alpha: number) {
   if (alpha <= 0.004) return;
-  const frame = FRAMES[Math.abs(Math.floor(t * 10.5)) % FRAMES.length];
+  const frame = FRAMES[Math.abs(Math.floor(t * 9.5)) % FRAMES.length];
 
   c.save();
   c.translate(0, -2.0);
-  c.rotate(0.035 * Math.sin(t * 1.5));
-  const surge = (0.8 + 0.2 * alpha) * (1 + 0.05 * Math.sin(t * 13.5));
+  c.rotate(0.03 * Math.sin(t * 1.4));
+  const surge = (0.82 + 0.18 * alpha) * (1 + 0.045 * Math.sin(t * 12.6));
   c.scale(surge, surge);
 
-  // 1. Pure ZERO-BLUE blood-crimson cursed-energy impact bloom (never drifts pink/magenta!)
+  // 1. Intense zero-blue blood-crimson impact aura inside the dark shadow
   c.globalCompositeOperation = 'lighter';
-  c.globalAlpha = Math.min(1, alpha * 0.94);
-  const bloom = c.createRadialGradient(0, 0, 0, 0, 0, 46);
-  bloom.addColorStop(0, '#ff6800');
-  bloom.addColorStop(0.14, '#eb0a00e0');
-  bloom.addColorStop(0.38, '#b3000096');
-  bloom.addColorStop(0.7, '#5c00003a');
-  bloom.addColorStop(1, '#26000000');
-  c.fillStyle = bloom;
-  c.fillRect(-48, -48, 96, 96);
-
-  // Faint blood-red spatial shockwave ring pulsing outward
-  const shockR = 12 + ((t * 21) % 28);
-  const shockFade = Math.max(0, 1 - (shockR - 12) / 28);
-  c.globalAlpha = alpha * shockFade * 0.48;
-  c.strokeStyle = '#e00600';
-  c.lineWidth = 0.95 * shockFade + 0.2;
-  c.beginPath();
-  c.ellipse(0, 0, shockR * 1.15, shockR * 0.82, -0.35, 0, Math.PI * 2);
-  c.stroke();
-
-  // 2. Uneven, multi-pass ZERO-BLUE blood-crimson & fiery scarlet plasma aura hugging every jagged bolt
-  c.lineJoin = 'round';
-  c.lineCap = 'round';
-
-  // Wide chaotic deep-blood plasma wisps (offset slightly per frame for organic cursed-energy turbulence)
-  c.globalAlpha = Math.min(1, alpha * 0.62);
-  c.strokeStyle = '#b80000';
-  c.lineWidth = 3.8;
-  c.save();
-  c.translate(Math.sin(t * 21) * 0.35, Math.cos(t * 27) * 0.35);
-  for (const b of frame.bolts) {
-    tracePoly(c, b.poly);
-    c.stroke();
-  }
-  tracePoly(c, frame.corePoly);
-  c.stroke();
-  c.restore();
-
-  // Mid-layer hyper-saturated pure scarlet-crimson energy rim
   c.globalAlpha = Math.min(1, alpha * 0.92);
-  c.strokeStyle = '#ff0c00';
-  c.lineWidth = 2.0;
-  for (const b of frame.bolts) {
-    tracePoly(c, b.poly);
-    c.stroke();
-  }
-  tracePoly(c, frame.corePoly);
-  c.stroke();
+  const bloom = c.createRadialGradient(0, 0, 0, 0, 0, 48);
+  bloom.addColorStop(0, '#ff7300d8');
+  bloom.addColorStop(0.16, '#ff1200d0');
+  bloom.addColorStop(0.42, '#b8000084');
+  bloom.addColorStop(0.74, '#54000030');
+  bloom.addColorStop(1, '#18000000');
+  c.fillStyle = bloom;
+  c.fillRect(-50, -50, 100, 100);
 
-  // Razor-thin molten fiery-orange edge hugging the pitch-black boundary (zero blue -> zero pink!)
-  c.globalAlpha = Math.min(1, alpha * 0.96);
-  c.strokeStyle = '#ff4800';
-  c.lineWidth = 0.85;
-  for (const b of frame.bolts) {
-    tracePoly(c, b.poly);
-    c.stroke();
+  // Strong local scarlet bloom beads hugging every bolt so the black ASCII lightning POPs against the dark shadow!
+  for (let i = 0; i < frame.coreSamples.length; i += 2) {
+    const s = frame.coreSamples[i];
+    const br = s.size * (s.hero ? 1.7 : 1.3);
+    const g = c.createRadialGradient(s.x, s.y, 0, s.x, s.y, br);
+    g.addColorStop(0, s.u < 0.35 ? '#ff4a00a8' : '#ff140096');
+    g.addColorStop(0.5, '#b8000048');
+    g.addColorStop(1, '#60000000');
+    c.globalAlpha = alpha * (0.88 - s.u * 0.3);
+    c.fillStyle = g;
+    c.fillRect(s.x - br, s.y - br, br * 2, br * 2);
   }
-  tracePoly(c, frame.corePoly);
-  c.stroke();
 
-  // 3. BLACK FLASH INVERTED LUMINANCE: absolute obsidian-black lightning slicing through crimson fire!
+  // 2. Crisp glowing scarlet/orange ASCII crackle sparks hugging the bolts
+  for (const ag of frame.auraGlyphs) {
+    const w = ag.size * 1.15;
+    const h = ag.size * 1.36;
+    c.globalAlpha = Math.min(1, alpha * ag.alpha);
+    c.drawImage(atlas, ag.glyph * GW, ag.row * GH, GW, GH, ag.x - w * 0.5, ag.y - h * 0.5, w, h);
+  }
+
+  // 3. BLACK FLASH ASCII LIGHTNING BOLTS: bold crimson-rimmed PITCH-BLACK ASCII symbols!
   c.globalCompositeOperation = 'source-over';
   c.globalAlpha = Math.min(1, alpha * 1.15);
-  c.fillStyle = '#020000';
-  for (const b of frame.bolts) {
-    tracePoly(c, b.poly);
-    c.fill();
-  }
-  tracePoly(c, frame.corePoly);
-  c.fill();
-
-  // 4. Splintered pitch-black angular spatial shards rim-lit in pure crimson/fiery scarlet
-  for (const sh of frame.shards) {
-    tracePoly(c, sh.pts);
-    c.globalAlpha = alpha * 0.94;
-    c.strokeStyle = sh.hot ? '#ff4400' : '#db0600';
-    c.lineWidth = 0.65;
-    c.stroke();
-    c.globalAlpha = alpha * 0.98;
-    c.fillStyle = '#020000';
-    c.fill();
+  for (const s of frame.coreSamples) {
+    const w = s.size * 1.18;
+    const h = s.size * 1.4;
+    const row = s.u < 0.25 ? 5 : 4;
+    c.drawImage(atlas, s.glyph * GW, row * GH, GW, GH, s.x - w * 0.5, s.y - h * 0.5, w, h);
   }
 
-  // 5. Elongated radial needle spark streaks + blazing scarlet/amber hotspots at sharp bolt kinks
-  c.globalCompositeOperation = 'lighter';
-  for (const st of frame.streaks) {
-    c.globalAlpha = alpha * (st.hot ? 0.85 : 0.62);
-    c.strokeStyle = st.hot ? '#ff9426' : '#f21000';
-    c.lineWidth = st.w;
-    c.beginPath();
-    c.moveTo(st.x0, st.y0);
-    c.lineTo(st.x1, st.y1);
-    c.stroke();
-  }
-
-  for (const b of frame.bolts) {
-    for (const g of b.glints) {
-      c.globalAlpha = alpha * 0.9;
-      const gGrad = c.createRadialGradient(g.x, g.y, 0, g.x, g.y, 3.0);
-      gGrad.addColorStop(0, '#ffdf9e');
-      gGrad.addColorStop(0.28, '#ff2400d8');
-      gGrad.addColorStop(1, '#8a000000');
-      c.fillStyle = gGrad;
-      c.beginPath();
-      c.arc(g.x, g.y, 3.0, 0, Math.PI * 2);
-      c.fill();
-    }
-  }
-
-  // 6. Violent asymmetrical jagged spatial-rupture flash right at the strike epicenter
+  // Crimson-outlined pitch-black ASCII shards
   c.globalAlpha = Math.min(1, alpha * 0.98);
-  c.strokeStyle = '#ff1400';
-  c.lineWidth = 1.4;
-  tracePoly(c, frame.impactRupture);
-  c.stroke();
-  c.fillStyle = '#ffe2a8';
-  c.fill();
+  for (const sh of frame.shards) {
+    const w = sh.size * 1.18;
+    const h = sh.size * 1.4;
+    const row = sh.hot ? 5 : 4;
+    c.drawImage(atlas, sh.glyph * GW, row * GH, GW, GH, sh.x - w * 0.5, sh.y - h * 0.5, w, h);
+  }
+
+  // 4. Blazing gold-white & orange-scarlet ASCII impact rupture at the strike epicenter + kink glints
+  c.globalCompositeOperation = 'lighter';
+  for (const s of frame.coreSamples) {
+    if (!s.glint) continue;
+    const gs = s.size * 0.95;
+    c.globalAlpha = alpha * 0.92;
+    c.drawImage(atlas, ci('*') * GW, 3 * GH, GW, GH, s.x - gs * 0.5, s.y - gs * 0.6, gs, gs * 1.2);
+  }
+
+  for (const cg of frame.centerGlyphs) {
+    const w = cg.size * 1.18;
+    const h = cg.size * 1.4;
+    c.globalAlpha = Math.min(1, alpha * cg.alpha);
+    c.drawImage(atlas, cg.glyph * GW, cg.row * GH, GW, GH, cg.x - w * 0.5, cg.y - h * 0.5, w, h);
+  }
 
   c.restore();
 }
