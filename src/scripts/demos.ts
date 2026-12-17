@@ -68,29 +68,6 @@ export function nalar(): void {
   ], 22);
 }
 
-/** Pagarnet — penghitung domain terblokir */
-export function pagarnet(): void {
-  const el = $('pg-count');
-  const tags = $('pg-tags');
-  if (!el || !tags) return;
-  const domains = ['slot-gacor-hoki.xyz', 'togel-online88.click', 'judi-zeus.pro', 'maxwin-slot.live',
-    'raja-judi.co', 'freechip-harian.top', 'bola-tangkas.net', 'gacor-max.live'];
-  let n = 1284;
-  let i = 0;
-  const paint = () => {
-    tags.innerHTML = domains.slice(i % 4, (i % 4) + 4)
-      .map((d, k) => `<span class="tag ${k === 0 ? '' : 'g'}">${k === 0 ? '✕ ' : '✓ '}${d}</span>`)
-      .join('');
-    i += 1;
-  };
-  paint();
-  setInterval(() => {
-    n += Math.floor(Math.random() * 3) + 1;
-    el.textContent = n.toLocaleString('id-ID');
-  }, 1400);
-  setInterval(paint, 2200);
-}
-
 /** BatikLens — pindai + keyakinan kelas */
 export function batik(): void {
   const rows: [HTMLElement | null, HTMLElement | null, number][] = [
@@ -122,57 +99,6 @@ export function batik(): void {
         if (note) note.textContent = 'parang · keyakinan 87%';
       }, 1500);
     }, 2200);
-  };
-  run();
-  setInterval(run, 9500);
-}
-
-/** fotobooth — strip berkedip */
-export function fotobooth(): void {
-  const note = $('fb-note');
-  const ph = document.querySelectorAll('#strip .ph');
-  if (!ph.length) return;
-  let k = 0;
-  setInterval(() => {
-    if (note) note.textContent = 'pose ' + ((k % 4) + 1) + '/4 · kilat!';
-    (ph[k % 4] as HTMLElement).style.outline = '2px solid var(--accent)';
-    if (k % 4 !== 0) (ph[(k - 1) % 4] as HTMLElement).style.outline = 'none';
-    k += 1;
-  }, 1500);
-}
-
-/** aplikasi_berita — isi feed */
-export function berita(): void {
-  const ul = document.getElementById('feed');
-  if (!ul) return;
-  const items: [string, string][] = [
-    ['ai', 'Model terbaru unggul di Coding Agent Index'],
-    ['dev', 'Next.js rilis peningkatan kecepatan build'],
-    ['lokal', 'Bandung gelar pekan teknologi pelajar'],
-    ['sains', 'Baterai solid-state memasuki tahap uji'],
-    ['bisnis', 'Startup edukasi Indonesia raih pendanaan'],
-    ['ai', 'RAG tekan halusinasi asisten kampus'],
-    ['dev', 'Dart 4 membawa konfirmasi lebih cepat'],
-    ['gadget', 'Ponsel lipat awet dua kali lipat'],
-  ];
-  const html = items.map(([k, t]) => `<li><i>${k}</i>${t}</li>`).join('');
-  ul.innerHTML = html + html;
-}
-
-/** sales-management — grafik + omzet */
-export function sales(): void {
-  const bars = document.querySelectorAll<HTMLElement>('#chart i');
-  const note = $('sales-note');
-  const vals = [38, 64, 47, 82, 59, 96, 71];
-  const run = () => {
-    bars.forEach((b, k) => setTimeout(() => (b.style.height = vals[k] + '%'), k * 110));
-    let s = 0;
-    const t = setInterval(() => {
-      s += 42000;
-      if (s >= 184600000) s = 184600000;
-      if (note) note.textContent = 'omzet minggu ini · Rp ' + (s / 1e6).toFixed(1).replace('.', ',') + ' jt';
-      if (s >= 184600000) clearInterval(t);
-    }, 40);
   };
   run();
   setInterval(run, 9500);
@@ -239,11 +165,7 @@ export function huggingface(): void {
 export function startWorkDemos(): void {
   huggingface();
   nalar();
-  pagarnet();
   batik();
-  fotobooth();
-  berita();
-  sales();
   bahasa();
   backend();
   readme();

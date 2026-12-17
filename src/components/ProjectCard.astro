@@ -1,24 +1,22 @@
 ---
+import AsciiHellas from './AsciiHellas.astro';
 import type { Project } from '../data/projects';
 import { asLang } from '../i18n';
 const { p } = Astro.props as { p: Project };
 const en = asLang(Astro.props.lang ?? Astro.currentLocale) === 'en';
+const symbols:Record<string,string>={'neovarch-agent':'agent',neovarchlabs:'labs','nalar-ai':'nalar',batiklens:'batik'};
+const art=symbols[p.slug]??p.slug;
 const ext = (h: string) => h.startsWith('http');
 ---
 <article class="pcard" data-tags={p.tags.join(' ')} id={p.slug}>
-  <div class="pshot">
-    {
-      p.img ? (
-        <img src={p.img} alt={p.imgAlt} width="800" height="500" loading="lazy" decoding="async" />
-      ) : (
-        <div class="pshot-empty" role="img" aria-label={`${p.name} — ${en ? 'no screenshot yet' : 'belum ada tangkapan layar'}`}>
-          <span>{p.name}</span>
-          <small>{en ? 'no screenshot yet' : 'belum ada tangkapan layar'}</small>
-        </div>
-      )
-    }
-    {p.imgSrc && <span class="pshot-src">{p.imgSrc}</span>}
+  <div class="seal"><AsciiHellas art={art}/>
+    {p.img && <button type="button" data-zoom aria-haspopup="dialog" aria-label={`${en?'Preview':'Pratinjau'} ${p.name}`}>{en?'Preview':'Pratinjau'} <span>⤢</span></button>}
   </div>
+  {p.img && <dialog class="work-photo" aria-label={p.name}>
+    <form method="dialog"><strong>{p.name}</strong><button autofocus>{en?'Close':'Tutup'} ×</button></form>
+    <img data-src={p.img} alt={p.imgAlt} />
+    {p.imgSrc && <small>{p.imgSrc}</small>}
+  </dialog>}
   <div class="pbody">
     <div class="phead">
       <h3>{p.name}</h3>
@@ -41,3 +39,10 @@ const ext = (h: string) => h.startsWith('http');
     }
   </div>
 </article>
+<script>
+ document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach(button=>{
+   const modal=button.closest('article')!.querySelector('dialog')!;
+   button.onclick=()=>{const image=modal.querySelector('img')!;if(!image.src) image.src=image.dataset.src!;modal.showModal()};
+   modal.onclick=e=>{if(e.target===modal)modal.close()};
+ });
+</script>

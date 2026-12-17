@@ -16,7 +16,7 @@ const areas = en
         k: '01',
         h: 'AI agents',
         p: 'Neovarch Agent — an AI agent that runs on your own PC and is controlled from your phone — plus small open-source tools that keep coding agents honest.',
-        tags: ['Neovarch Agent', 'leave-no-trace', 'not-mine', 'catch-22-skill'],
+        tags: ['Neovarch Agent', 'DockAnything', 'leave-no-trace', 'not-mine', 'catch-22-skill'],
       },
       {
         k: '02',
@@ -42,7 +42,7 @@ const areas = en
         k: '01',
         h: 'Agen AI',
         p: 'Neovarch Agent — agen AI yang jalan di PC sendiri dan dikendalikan dari HP — plus perkakas kecil open source yang membuat coding agent tetap jujur.',
-        tags: ['Neovarch Agent', 'leave-no-trace', 'not-mine', 'catch-22-skill'],
+        tags: ['Neovarch Agent', 'DockAnything', 'leave-no-trace', 'not-mine', 'catch-22-skill'],
       },
       {
         k: '02',
@@ -75,7 +75,7 @@ const numbers = [
 const tools = [
   { src: '/logos/nextdotjs.svg', name: 'Next.js', en: 'NeovarchLabs · production site + PDF invoices', id: 'NeovarchLabs · situs produksi + invoice PDF' },
   { src: '/logos/python.svg', name: 'Python', en: 'Nalar.ai-be · indexing & RAG over 1,204 documents', id: 'Nalar.ai-be · indeks & RAG 1.204 dokumen' },
-  { src: '/logos/flutter.svg', name: 'Flutter', en: 'aplikasi_berita, sales-management, Tunein', id: 'aplikasi_berita, sales-management, Tunein' },
+  { src: '/logos/flutter.svg', name: 'Flutter', en: 'Neovarch Agent · Android remote client', id: 'Neovarch Agent · klien remote Android' },
   { src: '/logos/linux.svg', name: 'Linux', en: 'VPS · Telegram bots, gateway, cron', id: 'VPS · bot Telegram, gateway, cron' },
   { src: '/logos/9router.svg', name: '9router', en: 'combines 1,500+ models from more than ten providers', id: 'gabung 1.500+ model dari belasan penyedia' },
   { src: '/logos/huggingface.svg', name: 'Hugging Face', en: 'maftuh-main · batik models, Spaces, a dataset', id: 'maftuh-main · model batik, Space, dataset' },
@@ -85,27 +85,6 @@ const tools = [
 ];
 ---
 <Base title={en ? 'About · Muhammad Maftuh' : 'Tentang · Muhammad Maftuh'} active="about" lang={lang}>
-  <figure class="about-art" aria-hidden="true">
-    {
-      (['light', 'dark'] as const).map((m) => (
-        <picture>
-          <source media="(max-width: 640px)" srcset={`/art/about-${m}-m-800.webp 800w, /art/about-${m}-m-1400.webp 1400w`} sizes="100vw" />
-          <img
-            class={`about-art-${m}`}
-            src={`/art/about-${m}-1920.webp`}
-            srcset={`/art/about-${m}-1920.webp 1920w, /art/about-${m}-3200.webp 3200w`}
-            sizes="(max-width: 1100px) 100vw, 1100px"
-            alt=""
-            width="1920"
-            height="1072"
-            fetchpriority={m === 'light' ? 'high' : undefined}
-            decoding="async"
-          />
-        </picture>
-      ))
-    }
-  </figure>
-
   <section class="about-head">
     <p class="label">{en ? 'About' : 'Tentang'}</p>
     <h1 class="about-name">Muhammad Maftuh</h1>

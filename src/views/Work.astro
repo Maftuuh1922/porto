@@ -1,4 +1,5 @@
 ---
+import '../styles/archive.css';
 import Base from '../layouts/Base.astro';
 import Shelf from '../components/Shelf.astro';
 import Card from '../components/Card.astro';
@@ -29,26 +30,24 @@ const filter = [
 ].filter((f) => f.v === 'all' || projects.some((p) => p.tags.includes(f.v)));
 const unit = en ? 'projects' : 'proyek';
 ---
-<Base title="Work · Muhammad Maftuh" active="work" lang={lang}>
+<Base title={`${en?'Work':'Karya'} · Muhammad Maftuh`} active="work" lang={lang}>
   <section class="prose">
     {
       en ? (
         <p>
-          {projects.length} projects I built myself or led — from an AI agent that runs on your own PC and safety tools
-          for coding agents to Linux desktop plugins and a Roblox game. Every card uses a real screenshot from the live
-          site or its repository; where there isn’t one yet, I leave it blank.
+          {projects.length} projects I built myself or led — from an AI agent on your PC and a zero-dependency OOXML/MCP document engine
+          to coding-agent safety tools, Linux desktop plugins, and applied AI platforms.
         </p>
       ) : (
         <p>
-          {projects.length} proyek yang saya bangun sendiri atau pimpin — dari agen AI yang jalan di PC sendiri, perkakas
-          keamanan untuk coding agent, sampai plugin desktop Linux dan game Roblox. Tiap kartu memakai tangkapan layar
-          asli dari situs live atau repositorinya; yang belum punya, saya biarkan kosong.
+          {projects.length} proyek yang saya bangun sendiri atau pimpin — dari agen AI di PC sendiri dan mesin dokumen OOXML/MCP tanpa dependensi,
+          sampai perkakas keamanan coding agent, plugin desktop Linux, dan platform AI terapan.
         </p>
       )
     }
   </section>
 
-  <div class="work-wrap">
+  <div class="work-wrap archive">
     <div class="filters" role="group" aria-label={en ? 'Filter work' : 'Saring karya'} data-unit={unit}>
       {
         filter.map((f) => (
@@ -101,7 +100,7 @@ const unit = en ? 'projects' : 'proyek';
   </Shelf>
 
   <section class="heat-wrap">
-    <p class="label">{en ? 'GitHub contributions — green squares, last 12 months' : 'Kontribusi GitHub — kotak hijau, 12 bulan terakhir'}</p>
+    <p class="label">{en ? 'GitHub contributions, last 12 months' : 'Kontribusi GitHub, 12 bulan terakhir'}</p>
     <Heatmap data={contrib} live={contribLive} lang={lang} />
   </section>
 </Base>

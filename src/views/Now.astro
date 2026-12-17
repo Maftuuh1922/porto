@@ -5,11 +5,11 @@ import { localePath, type Lang } from '../i18n';
    Perbarui tanggalnya setiap kali isinya diubah (kedua bahasa). */
 const { lang } = Astro.props as { lang: Lang };
 const en = lang === 'en';
-const diperbarui = en ? '16 October 2026' : '16 Oktober 2026';
+const diperbarui = en ? '17 December 2026' : '17 Desember 2026';
 const L = (p: string) => localePath(lang, p);
 ---
 <Base title="Now · Muhammad Maftuh" active="now" lang={lang}>
-  <section class="prose">
+  <section class="prose dispatch">
     <p class="label">{en ? 'Last updated' : 'Terakhir diperbarui'} {diperbarui} · Bandung</p>
     {
       en ? (
@@ -37,8 +37,7 @@ const L = (p: string) => localePath(lang, p);
             marketplace), the Neovarch Glass theme, and Omarchy Pocket for controlling the desktop from a phone.
           </p>
           <p>
-            Side projects that aren’t out yet: <em>Kabur dari Pocong</em>, a co-op Roblox horror game, and
-            <em>Kisah Adab Studio</em>, a tool for a children’s Shorts series about adab (good manners).
+            I also shipped <strong style="color:var(--ink)">DockAnything v2.1.1</strong> — a zero-dependency Word-style DOCX editor, native OOXML engine, and MCP server so AI agents can read, redline, seal, and export real Word documents. <a class="link" href="https://maftuuh1922.github.io/dock-anything/">dock-anything</a>
           </p>
           <p>
             Want to talk about AI agents, the web, or building something together? Every contact — email, GitHub,
@@ -70,8 +69,7 @@ const L = (p: string) => localePath(lang, p);
             plugin), tema Neovarch Glass, dan Omarchy Pocket untuk mengendalikan desktop dari HP.
           </p>
           <p>
-            Proyek sampingan yang belum terbit: <em>Kabur dari Pocong</em>, game horor co-op Roblox, dan
-            <em>Kisah Adab Studio</em>, perkakas untuk serial Shorts anak tentang adab.
+            Saya juga baru merilis <strong style="color:var(--ink)">DockAnything v2.1.1</strong> — editor DOCX bergaya Word tanpa dependensi, mesin OOXML native, dan server MCP agar AI agent bisa membaca, memberi redline, menyegel, dan mengekspor dokumen Word asli. <a class="link" href="https://maftuuh1922.github.io/dock-anything/">dock-anything</a>
           </p>
           <p>
             Ingin ngobrol soal agen AI, web, atau proyek bareng? Semua kontak — email, GitHub, Hugging Face, LinkedIn,

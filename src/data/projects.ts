@@ -1,13 +1,12 @@
-/* Semua proyek di situs ini — satu sumber data untuk beranda dan halaman Work.
+/* Semua proyek inti di situs ini — satu sumber data untuk beranda dan halaman Work.
    Aturannya: hanya fakta yang bisa dicek (repo, situs live, README).
-   `img` selalu tangkapan layar / gambar asli dari repo; kalau belum ada, kosongkan
-   dan kartu menampilkan placeholder polos — jangan pernah gambar karangan. */
+   `img` selalu tangkapan layar / gambar asli dari repo atau situs live. */
 
 export type Link = { label: string; href: string };
 export type Project = {
   slug: string;
   name: string;
-  tags: string[]; // web · ai · agent · linux · mobile · game · ext
+  tags: string[]; // web · ai · agent · linux · mobile
   status: string;
   lead: string;
   stack: string[];
@@ -33,10 +32,29 @@ export const projects: Project[] = [
     stack: ['Electron', 'React', 'TypeScript', 'Python', 'Flutter'],
     links: [
       { label: 'Situs', href: 'https://www.neovarchagent.web.id' },
-      gh('neovrach_Agent'),
+      gh('neovarch-agent'),
     ],
     img: '/work/neovarch-agent.webp',
     imgAlt: 'Halaman depan neovarchagent.web.id: judul “An AI agent on your PC, controlled from your phone” dengan ilustrasi maskot bergaris merah',
+    imgSrc: 'situs live',
+    featured: true,
+  },
+  {
+    slug: 'dock-anything',
+    name: 'DockAnything',
+    tags: ['agent', 'ai', 'web'],
+    status: 'v2.1.1 · open source · npm',
+    lead:
+      'Editor DOCX bergaya Word, mesin OOXML buatan sendiri, dan server MCP untuk AI agent — tanpa dependensi, tanpa container, bisa di-embed di mana saja (MIT). Mendukung redline Track Changes, komentar, mail-merge, ekspor PDF offline, dan segel audit kriptografis Ed25519.',
+    stack: ['JavaScript', 'OOXML', 'MCP', 'Node.js'],
+    links: [
+      { label: 'Situs', href: 'https://maftuuh1922.github.io/dock-anything/' },
+      { label: 'Playground', href: 'https://maftuuh1922.github.io/dock-anything/playground.html' },
+      gh('dock-anything'),
+      { label: 'npm', href: 'https://www.npmjs.com/package/dock-anything' },
+    ],
+    img: '/work/dock-anything.webp',
+    imgAlt: 'Halaman situs DockAnything: editor dokumen DOCX native OOXML dan platform dokumen AI tanpa dependensi',
     imgSrc: 'situs live',
     featured: true,
   },
@@ -184,114 +202,6 @@ export const projects: Project[] = [
     imgAlt: 'Halaman depan Wastra.ai: “Kenali Motif Batik di Genggaman Anda” dengan foto perajin batik',
     imgSrc: 'situs live',
   },
-  {
-    slug: 'pagarnet',
-    name: 'Pagarnet',
-    tags: ['ext'],
-    status: 'open source',
-    lead:
-      'Ekstensi Chrome yang memblokir situs judi online, iklan tersembunyi, dan penipuan secara real-time. Panduan pasangnya ditulis langkah demi langkah untuk orang awam.',
-    stack: ['JavaScript', 'HTML', 'Chrome Extension'],
-    links: [gh('Pagarnet')],
-  },
-  {
-    slug: 'pocong',
-    name: 'Kabur dari Pocong',
-    tags: ['game'],
-    status: 'dalam pengembangan · belum terbit',
-    lead:
-      'Game horor co-op Roblox untuk 1–6 pemain di kampung malam hari: kumpulkan pecahan kunci, nyalakan senter, lari dari pocong yang melompat. Tiga peta bergilir, lobi dengan kamar, peran Dukun dan Peronda.',
-    stack: ['Luau', 'Rojo', 'Roblox'],
-    links: [],
-    img: '/work/pocong.webp',
-    imgAlt: 'Thumbnail game: tiga avatar Roblox berlari membawa senter di jalan kampung berkabut, dikejar pocong',
-    imgSrc: 'thumbnail game',
-  },
-  {
-    slug: 'kisah-adab',
-    name: 'Kisah Adab Studio',
-    tags: ['ai'],
-    status: 'dalam pengembangan · privat',
-    lead:
-      'Perkakas lokal untuk memproduksi serial YouTube Shorts anak tentang adab Islami: klip visual digabung dengan suara narasi TTS sendiri, musik yang otomatis mengecil saat narasi, dan penyamaan loudness. Tiap episode tetap disetujui manusia.',
-    stack: ['Python', 'FastAPI', 'ffmpeg'],
-    links: [],
-    img: '/work/kisah-adab.webp',
-    imgAlt: 'Ikon aplikasi Kisah Adab Studio: buku terbuka dengan bulan sabit dan bintang',
-    imgSrc: 'ikon aplikasi',
-  },
-  {
-    slug: 'fotobooth',
-    name: 'fotobooth',
-    tags: ['web'],
-    status: 'live',
-    lead: 'Photobooth vintage di peramban: ambil atau unggah foto, pilih dari 56 bingkai dan 83 stiker, lalu unduh cetakannya.',
-    stack: ['JavaScript', 'Python'],
-    links: [{ label: 'Situs', href: 'https://fotobooth-one.vercel.app' }, gh('fotobooth')],
-    img: '/work/fotobooth.webp',
-    imgAlt: 'Halaman fotobooth: bilik foto kayu dengan tombol “take a photo” dan “upload photo”',
-    imgSrc: 'situs live',
-  },
-  {
-    slug: 'amoures',
-    name: 'Amoures Tour Operator',
-    tags: ['web'],
-    status: 'live',
-    lead: 'Situs operator wisata: paket tur, destinasi, dan kemitraan B2B, dengan pencarian paket di halaman depan.',
-    stack: ['JavaScript'],
-    links: [{ label: 'Situs', href: 'https://amoures-tour-oprator.vercel.app' }, gh('Amoures-tour-oprator')],
-    img: '/work/amoures.webp',
-    imgAlt: 'Halaman depan Amoures: “Jelajahi Dunia Bersama Amoures” di atas foto danau dan perahu',
-    imgSrc: 'situs live',
-  },
-  {
-    slug: 'eighteen',
-    name: 'Eighteen',
-    tags: ['web'],
-    status: 'live',
-    lead: 'Perjalanan ulang tahun ke-18 yang sinematik — ucapan personal dalam bab-bab bergulir.',
-    stack: ['React', 'TypeScript', 'Cloudflare Workers', 'Hono'],
-    links: [
-      { label: 'Situs', href: 'https://eighteen-a-cinematic-birthday-journ.vercel.app' },
-      gh('eighteen-a-cinematic-birthday-journey'),
-    ],
-    img: '/work/eighteen.webp',
-    imgAlt: 'Satu bab situs Eighteen: kutipan putih di latar gelap',
-    imgSrc: 'situs live',
-  },
-  {
-    slug: 'sales',
-    name: 'sales-management',
-    tags: ['mobile'],
-    status: 'arsip',
-    lead: 'Aplikasi manajemen penjualan: produk, pelanggan, transaksi, dan dasbor ringkasan penjualan.',
-    stack: ['Flutter', 'Dart'],
-    links: [gh('sales-management')],
-    img: '/work/sales.webp',
-    imgAlt: 'Layar menu utama aplikasi sales-management: Dashboard, Add, Update, Logout',
-    imgSrc: 'gambar README',
-  },
-  {
-    slug: 'berita',
-    name: 'aplikasi_berita',
-    tags: ['mobile'],
-    status: 'arsip',
-    lead: 'Klien portal berita: kategori, pencarian, berita trending, mode gelap/terang, dengan backend API sendiri.',
-    stack: ['Flutter', 'Dart', 'Node.js'],
-    links: [gh('aplikasi_berita'), { label: 'Backend', href: 'https://github.com/Maftuuh1922/backend__aplikasi_berita' }],
-    img: '/work/berita.webp',
-    imgAlt: 'Layar beranda aplikasi berita: kolom pencarian, kartu berita trending, daftar berita terbaru',
-    imgSrc: 'gambar README',
-  },
-  {
-    slug: 'tunein',
-    name: 'Tunein',
-    tags: ['mobile'],
-    status: 'MVP',
-    lead: 'Media sosial musik — tiap unggahan adalah lagu yang sedang didengar plus caption. Teman bisa memutar pratinjau 30 detik, menyukai, berkomentar, dan mengikuti.',
-    stack: ['Flutter', 'Firebase', 'Deezer API'],
-    links: [gh('Tunein')],
-  },
 ];
 
 /* ---- English ---- */
@@ -301,6 +211,13 @@ const EN: Record<string, NonNullable<Project['en']>> = {
     lead:
       'An AI agent that runs on your own PC (Windows, Linux) and is controlled from your Android phone. The desktop is the core — chat with tools, sessions, skills, memory, a Kanban board, data stored in ~/.neovarch — while the phone simply acts as a remote through QR pairing. It works with any model that speaks the /chat/completions API: OpenAI, OpenRouter, Groq, DeepSeek, Ollama, or a local server.',
     imgAlt: 'Home page of neovarchagent.web.id: the headline “An AI agent on your PC, controlled from your phone” with a red-striped mascot illustration',
+    imgSrc: 'live site',
+  },
+  'dock-anything': {
+    status: 'v2.1.1 · open source · npm',
+    lead:
+      'Word-style DOCX editor, native OOXML engine, and MCP server for AI agents — zero dependencies, zero containers, embeddable anywhere (MIT). Supports native Word Track Changes redlines, comments, mail-merge, offline PDF export, and Ed25519 cryptographic audit seals.',
+    imgAlt: 'DockAnything site: zero-dependency native OOXML DOCX editor and AI document platform',
     imgSrc: 'live site',
   },
   neovarchlabs: {
@@ -372,59 +289,6 @@ const EN: Record<string, NonNullable<Project['en']>> = {
       'Recognize, learn about, and create Indonesian (Nusantara) batik motifs right from your phone. A separate API backend, with a YOLOv8 detection model and a LoRA generator from my Hugging Face account.',
     imgAlt: 'Wastra.ai home page: “Kenali Motif Batik di Genggaman Anda” (“Recognize batik motifs in the palm of your hand”) with a photo of a batik artisan',
     imgSrc: 'live site',
-  },
-  pagarnet: {
-    status: 'open source',
-    lead:
-      'A Chrome extension that blocks online gambling sites, hidden ads, and scams in real time. Its install guide is written step by step for non-technical users.',
-  },
-  pocong: {
-    status: 'in development · unreleased',
-    lead:
-      'A co-op Roblox horror game for 1–6 players in a village at night: collect key fragments, switch on your flashlight, and run from the hopping pocong. Three rotating maps, a lobby with rooms, and the Dukun (shaman) and Peronda (night watch) roles.',
-    imgAlt: 'Game thumbnail: three Roblox avatars running with flashlights down a foggy village road, chased by a pocong',
-    imgSrc: 'game thumbnail',
-  },
-  'kisah-adab': {
-    status: 'in development · private',
-    lead:
-      'A local tool for producing a children’s YouTube Shorts series about Islamic manners (adab): visual clips combined with its own TTS narration, music that automatically ducks under the narration, and loudness normalization. Every episode is still approved by a human.',
-    imgAlt: 'Kisah Adab Studio app icon: an open book with a crescent moon and a star',
-    imgSrc: 'app icon',
-  },
-  fotobooth: {
-    status: 'live',
-    lead: 'A vintage photobooth in the browser: take or upload a photo, pick from 56 frames and 83 stickers, then download the print.',
-    imgAlt: 'fotobooth page: a wooden photo booth with “take a photo” and “upload photo” buttons',
-    imgSrc: 'live site',
-  },
-  amoures: {
-    status: 'live',
-    lead: 'A tour operator website: tour packages, destinations, and B2B partnerships, with package search on the home page.',
-    imgAlt: 'Amoures home page: “Jelajahi Dunia Bersama Amoures” (“Explore the world with Amoures”) over a photo of a lake and boats',
-    imgSrc: 'live site',
-  },
-  eighteen: {
-    status: 'live',
-    lead: 'A cinematic 18th-birthday journey — personal wishes told in scrolling chapters.',
-    imgAlt: 'One chapter of the Eighteen site: a white quote on a dark background',
-    imgSrc: 'live site',
-  },
-  sales: {
-    status: 'archived',
-    lead: 'A sales management app: products, customers, transactions, and a sales summary dashboard.',
-    imgAlt: 'Main menu screen of the sales-management app: Dashboard, Add, Update, Logout',
-    imgSrc: 'README image',
-  },
-  berita: {
-    status: 'archived',
-    lead: 'A news portal client: categories, search, trending news, dark/light mode, with its own API backend.',
-    imgAlt: 'Home screen of the news app: search field, trending news cards, latest news list',
-    imgSrc: 'README image',
-  },
-  tunein: {
-    status: 'MVP',
-    lead: 'Music social media — every post is the song you’re listening to plus a caption. Friends can play a 30-second preview, like, comment, and follow.',
   },
 };
 for (const p of projects) p.en = EN[p.slug];

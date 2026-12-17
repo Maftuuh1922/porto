@@ -1,124 +1,74 @@
 ---
 import Base from '../layouts/Base.astro';
-import Shelf from '../components/Shelf.astro';
-import ShotCard from '../components/ShotCard.astro';
-import { featured, projects, localize } from '../data/projects';
+import BentoArrow from '../components/BentoArrow.astro';
+import GravityHero from '../components/GravityHero.astro';
+import AsciiHellas from '../components/AsciiHellas.astro';
+import { projects, localize } from '../data/projects';
 import { localePath, type Lang } from '../i18n';
-
+import '../styles/bento.css';
 const { lang } = Astro.props as { lang: Lang };
 const en = lang === 'en';
 const L = (p: string) => localePath(lang, p);
-const shelf = [...featured, ...projects.filter((p) => ['leave-no-trace', 'wastra'].includes(p.slug))].map((p) =>
-  localize(p, lang),
-);
-const idle = en ? 'pulsar · 1.4 M☉ · drag me' : 'pulsar · 1,4 M☉ · seret aku';
+const words = en ? {
+  kicker: 'Portfolio / Bandung, Indonesia',
+  first: 'I build for the web.',
+  second: 'Tools for its builders.',
+  lead: 'I’m Muhammad Maftuh. I build websites, AI tools and open-source software.',
+  all: 'View all work',
+  exp: 'Explore the pulsar experiment',
+  featured: 'Selected projects',
+} : {
+  kicker: 'Portofolio / Bandung, Indonesia',
+  first: 'Saya bikin software web.',
+  second: 'Juga alat untuk pembuatnya.',
+  lead: 'Saya Muhammad Maftuh. Saya membuat situs web, alat AI, dan proyek sumber terbuka.',
+  all: 'Lihat semua karya',
+  exp: 'Coba eksperimen pulsar',
+  featured: 'Karya pilihan',
+};
+const picks = [
+  { slug:'neovarch-agent', art:'agent', label:['AI AGENT','AGEN AI'], note:['An AI agent on your PC, controlled from your phone.','Agen AI di PC yang bisa dikendalikan dari HP.'], micro:['DESKTOP','MOBILE'] },
+  { slug:'dock-anything', art:'dock-anything', label:['DOCX ENGINE · MCP','MESIN DOCX · MCP'], note:['Zero-dependency Word-style DOCX editor, native OOXML engine, and MCP server for AI agents.','Editor DOCX bergaya Word, mesin OOXML native, dan server MCP untuk AI agent tanpa dependensi.'], micro:['OOXML','MCP'] },
+  { slug:'neovarchlabs', art:'labs', label:['WEB STUDIO','STUDIO WEB'], note:['Websites that handle ordering and payment.','Situs yang menangani pemesanan dan pembayaran.'], micro:['WEB APPS','QRIS'] },
+  { slug:'nalar-ai', art:'nalar', label:['EDUCATION','EDUKASI'], note:['Answers grounded in the documents you upload.','Jawaban berdasarkan dokumen yang kamu unggah.'], micro:[] },
+  { slug:'boxtop', art:'boxtop', label:['LINUX TOOL','ALAT LINUX'], note:['A small dashboard for seeing what your system is doing.','Dasbor ringkas untuk melihat aktivitas sistem.'], micro:[] },
+];
+const cards = picks.flatMap((item) => {
+  const project = projects.find((p) => p.slug === item.slug);
+  if (!project) return [];
+  const p = localize(project, lang);
+  return [{...item, name:p.name, href:p.links.find((l) => l.href.includes('/work/'))?.href ?? p.links[0]?.href ?? L('/work')}];
+});
 ---
-<Base title="Muhammad Maftuh" active="index" bg="mascot" lang={lang}>
-  <section class="wide hero-hole" aria-label={en ? 'Neutron star' : 'Bintang neutron'}>
-    <div
-      class="desk-object blackhole-object"
-      id="bh-object"
-      data-return
-      role="img"
-      aria-label={en
-        ? 'A neutron star with a red plasma disk and sweeping pulsar beams. Hover to trace the light paths; drag it toward the text and the words get pulled in; let go and the star returns on its own.'
-        : 'Bintang neutron dengan piringan plasma merah dan pancaran pulsar yang menyapu. Arahkan kursor untuk menelusuri jejak sinar; seret ke arah teks dan kata-katanya akan tersedot masuk; lepas, bintangnya kembali sendiri.'}
-    >
-      <canvas class="bh-rays" id="bh-rays" aria-hidden="true"></canvas>
-      <canvas id="bh-canvas" width="560" height="347"></canvas>
+<Base title="Muhammad Maftuh" active="index" lang={lang} variant="bento">
+  <GravityHero slot="opening" lang={lang} />
+  <section class="bento-intro" aria-labelledby="hero-title">
+    <div class="bento-intro-copy">
+      <p class="bento-eyebrow">{words.kicker}</p>
+      <div class="bento-intro-row"><h1 id="hero-title"><span>{words.first}</span><span class="bento-muted">{words.second}</span></h1>
+      <p class="bento-lead">{words.lead}</p></div>
     </div>
-    <p class="hole-caption">
-      <span
-        class="bh-readout"
-        id="bh-readout"
-        aria-live="polite"
-        data-idle={idle}
-        data-captured={en ? 'hits the surface' : 'menembus permukaan'}
-        data-bent={en ? 'bent' : 'ditekuk'}
-        data-num={en ? 'en-US' : 'id-ID'}>{idle}</span
-      >
-    </p>
+
   </section>
-
-  <section class="block prose hero-text" data-gravity>
-    {
-      en ? (
-        <>
-          <p>
-            I’m <strong style="color:var(--ink)">Muhammad Maftuh</strong>, a student and software builder from
-            Bandung. I founded <a class="link" href="https://www.neovarchlabs.web.id">NeovarchLabs</a> — a small studio
-            for websites and web apps whose ordering and payments run on their own — and I build
-            <a class="link" href="https://www.neovarchagent.web.id">Neovarch Agent</a>, an AI agent that runs on your PC
-            and is controlled from your phone.
-          </p>
-          <p>
-            Lately I’ve been writing a lot of tools that make coding agents trustworthy: one records and undoes the traces
-            an agent leaves behind, one stops it from killing processes that aren’t its own, and one keeps it honest when
-            a test truly can’t pass. In between there are plugins and themes for Omarchy, batik models on Hugging Face,
-            and a Roblox horror game. All of it, with real screenshots, is on the <a class="link" href={L('/work')}>work</a> page.
-          </p>
-          <p>
-            The neutron star above can be dragged — pull it down here and the words get sucked in. Find me on
-            <a class="link" href="https://github.com/Maftuuh1922">github</a> and
-            <a class="link" href="https://huggingface.co/maftuh-main">huggingface</a>, or
-            <a class="link" href={L('/contact')}>write to me directly</a> if there’s something you’d like to discuss.
-          </p>
-        </>
-      ) : (
-        <>
-          <p>
-            Saya <strong style="color:var(--ink)">Muhammad Maftuh</strong>, mahasiswa dan pembangun perangkat lunak dari
-            Bandung. Saya mendirikan <a class="link" href="https://www.neovarchlabs.web.id">NeovarchLabs</a> — studio kecil
-            untuk situs dan aplikasi web yang pemesanan dan pembayarannya berjalan sendiri — dan membangun
-            <a class="link" href="https://www.neovarchagent.web.id">Neovarch Agent</a>, agen AI yang jalan di PC Anda dan
-            dikendalikan dari HP.
-          </p>
-          <p>
-            Belakangan saya banyak menulis perkakas agar coding agent bisa dipercaya: satu mencatat dan membatalkan jejak yang
-            ditinggalkannya, satu mencegahnya mematikan proses yang bukan miliknya, satu lagi membuatnya jujur ketika tes
-            memang mustahil lulus. Di sela itu ada plugin dan tema untuk Omarchy, model batik di Hugging Face, dan game horor
-            Roblox. Semuanya, dengan tangkapan layar asli, ada di halaman <a class="link" href={L('/work')}>karya</a>.
-          </p>
-          <p>
-            Bintang neutron di atas boleh diseret — tarik ke sini, kata-katanya ikut tersedot. Temukan saya di
-            <a class="link" href="https://github.com/Maftuuh1922">github</a> dan
-            <a class="link" href="https://huggingface.co/maftuh-main">huggingface</a>, atau
-            <a class="link" href={L('/contact')}>tulis langsung</a> kalau ada yang ingin didiskusikan.
-          </p>
-        </>
-      )
-    }
+  <section class="bento-grid" aria-label={words.featured}>
+    {cards.map((p,i) => (
+      <article class:list={['bento-tile', `bento-art-${p.art}`, {'bento-large':i<2}]}>
+        <a class="bento-tile-link" href={p.href} aria-labelledby={`work-${p.slug}`}>
+          <div class="bento-visual" aria-hidden="true">
+            <AsciiHellas art={p.art} />
+          </div>
+          <div class="bento-caption">
+            <p class="bento-eyebrow">{p.label[en ? 0 : 1]}</p>
+            <h2 id={`work-${p.slug}`}>{p.name}</h2>
+            <p>{p.note[en ? 0 : 1]}</p>
+          </div>
+          <span class="bento-arrow"><BentoArrow /></span>
+        </a>
+      </article>
+    ))}
   </section>
-
-  <div class="plate-block">
-    <figure class="plate" aria-hidden="true">
-      {
-        (['light', 'dark'] as const).map((m) => (
-          <picture>
-            <source media="(max-width: 640px)" srcset={`/art/plate-${m}-m-700.webp 700w, /art/plate-${m}-m-1200.webp 1200w`} sizes="100vw" />
-            <img
-              class={`plate-${m}`}
-              src={`/art/plate-${m}-1920.webp`}
-              srcset={`/art/plate-${m}-1920.webp 1920w, /art/plate-${m}-3200.webp 3200w`}
-              sizes="100vw"
-              alt=""
-              width="1920"
-              height="1398"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-        ))
-      }
-    </figure>
-
-    <Shelf label={en ? 'What I’m working on' : 'Yang sedang saya kerjakan'} caption={en ? 'Currently building' : 'Sedang dikerjakan'} lang={lang}>
-      {shelf.map((p) => <ShotCard p={p} lang={lang} />)}
-    </Shelf>
+  <div class="bento-tail">
+    <a href={L('/work')}>{words.all} <BentoArrow /></a>
+    <a href={L('/pulsar')}>{words.exp} <BentoArrow /></a>
   </div>
 </Base>
-
-<script>
-  import { initBlackHole } from '../scripts/blackhole';
-  initBlackHole();
-</script>

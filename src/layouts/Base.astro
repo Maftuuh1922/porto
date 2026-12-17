@@ -1,8 +1,13 @@
 ---
 import '../styles/global.css';
+import '../styles/bento.css';
+import '../styles/atlas-pages.css';
+import AsciiHellas from '../components/AsciiHellas.astro';
+import BentoArrow from '../components/BentoArrow.astro';
 import { asLang, localePath, stripLang, t } from '../i18n';
 
 const { title = 'Muhammad Maftuh', active = 'index', bg = '', description } = Astro.props;
+const bento = Astro.props.variant === 'bento';
 const lang = asLang(Astro.props.lang ?? Astro.currentLocale);
 const T = t(lang);
 
@@ -10,6 +15,8 @@ const DESC = description ?? T.desc;
 const is404 = Astro.props.is404 === true;
 /* 404 dipakai untuk semua jalur: tombol bahasanya menuju beranda masing-masing */
 const path = is404 ? '/' : stripLang(Astro.url.pathname).replace(/(.)\/$/, '$1');
+const inside = !bento && !is404 && active !== 'index';
+const emblem = active==='about'?'agent':active==='contact'?'batik':active==='now'?'nalar':path==='/work'?'labs':'boxtop';
 const abs = (p: string) => (Astro.site ? new URL(p, Astro.site).href : p);
 const pageUrl = abs(localePath(lang, path));
 const enUrl = abs(localePath('en', path));
@@ -23,7 +30,7 @@ const links = (['index', 'about', 'work', 'now', 'contact'] as const).map((id) =
 }));
 ---
 <!doctype html>
-<html lang={T.htmlLang} data-lang={lang}>
+<html lang={T.htmlLang} data-lang={lang} data-design={bento || inside ? 'bento' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,7 +40,7 @@ const links = (['index', 'about', 'work', 'now', 'contact'] as const).map((id) =
     {!is404 && <link rel="alternate" hreflang="en" href={enUrl} />}
     {!is404 && <link rel="alternate" hreflang="id" href={idUrl} />}
     {!is404 && <link rel="alternate" hreflang="x-default" href={enUrl} />}
-    <meta name="theme-color" content="#fafaf9" />
+    <meta name="theme-color" content={bento ? '#050505' : '#fafaf9'} />
 
     <!-- pratinjau saat tautan dibagikan (Telegram, WhatsApp, LinkedIn, Google) -->
     <meta property="og:type" content="website" />
@@ -68,7 +75,7 @@ const links = (['index', 'about', 'work', 'now', 'contact'] as const).map((id) =
         if (t !== 'dark' && t !== 'light') {
           t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
-        document.documentElement.dataset.theme = t;
+        document.documentElement.dataset.theme = document.documentElement.dataset.design==='bento' ? 'dark' : t;
       } catch (e) {}
       /* bahasa: hanya kalau pembaca pernah memilih lewat tombol EN | ID.
          Tanpa pilihan tersimpan (termasuk mesin pencari) tidak ada pengalihan. */
@@ -82,7 +89,7 @@ const links = (['index', 'about', 'work', 'now', 'contact'] as const).map((id) =
       } catch (e) {}
     </script>
   </head>
-  <body>
+  <body class:list={[{'bento-body': bento||inside,'atlas-inner':inside}]}>
     {
       bg && (
         <div class="page-bg" aria-hidden="true" data-hero>
@@ -109,7 +116,22 @@ const links = (['index', 'about', 'work', 'now', 'contact'] as const).map((id) =
         </div>
       )
     }
-    <header>
+    {bento || inside ? (
+      <Fragment><slot name="opening" /><header id="portfolio" class="bento-header">
+        <nav class="bento-nav" aria-label={T.navLabel}>
+          <a class="bento-brand" href={localePath(lang, '/')} aria-current={bento?"page":undefined}>
+            <span>Maftuh</span>
+          </a>
+          <div class="bento-nav-links">
+            {links.filter((l) => l.id !== 'index' && l.id !== 'contact').map((l) => <a href={l.href} aria-current={active===l.id?"page":undefined}>{l.label}</a>)}
+          </div>
+          <div class="bento-nav-actions">
+            <a class="bento-lang-link" href={localePath(lang === 'en' ? 'id' : 'en', path)} hreflang={lang === 'en' ? 'id' : 'en'} lang={lang === 'en' ? 'id' : 'en'} data-set-lang={lang === 'en' ? 'id' : 'en'} aria-label={T.langSwitch}>{lang === 'en' ? 'ID' : 'EN'}</a>
+            <a class="bento-cta" aria-current={active==="contact"?"page":undefined} href={localePath(lang, '/contact')}>{T.nav.contact} <BentoArrow /></a>
+          </div>
+        </nav>
+      </header></Fragment>
+    ) : <header>
       <nav class="site-nav" aria-label={T.navLabel}>
         {
           links.map((l) => (
@@ -136,13 +158,16 @@ const links = (['index', 'about', 'work', 'now', 'contact'] as const).map((id) =
             aria-current={lang === 'id' ? 'true' : undefined} title="Baca dalam Bahasa Indonesia">ID</a>
         </span>
       </nav>
-    </header>
+    </header>}
 
-    <main class="page">
+    <main class:list={[bento ? 'bento-page' : 'page']}>
+      {inside && <div class="atlas-mast">{path!=='/work' && <div class="relic"><AsciiHellas art={emblem}/></div>}
+        {['/work','/now','/contact'].includes(path) && <h1>{T.nav[active as keyof typeof T.nav]}</h1>}
+      </div>}
       <slot />
     </main>
 
-    <footer class="site-foot">
+    <footer class:list={['site-foot', {'bento-footer': bento||inside}]}>
       <span>{T.footHello}</span>
       <span class="ticker" id="clock" data-live="1">Bandung, Indonesia</span>
     </footer>
@@ -177,14 +202,14 @@ const links = (['index', 'about', 'work', 'now', 'contact'] as const).map((id) =
           localStorage.setItem('theme', t);
         } catch (e) {}
       };
-      applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+      if (root.dataset.design !== 'bento') applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
       btn?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
         let saved = null;
         try {
           saved = localStorage.getItem('theme');
         } catch (err) {}
-        if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light');
+        if (root.dataset.design !== 'bento' && saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light');
       });
     </script>
   </body>

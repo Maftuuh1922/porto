@@ -1,0 +1,56 @@
+                                                                                                                       
+                                                                                                                       
+                                                                                                                       
+                                                                                                                       
+                                                         .-+-.                                                         
+                                                    .:=oX##%##Xo=:. .                                                  
+                                             .. .;*xX#%%%%%%%XXX%#Xx*;. ..                                             
+                                           .:=oX%#%%##%Xo+-;;+oxXXxxX%%Xo=:..                                          
+                                        -*xX#%%###%x*=:.=.;-.=..;-+oxxxxxX%Xx*-                                        
+                                    -oX%#%#MM#Xo+:;=:;=.--=*==.=;:=:.-=*ooooox%%xo-                                    
+                               :=oX%###WM%x*;-=;-=-:=;;=*#%xoo*-;+;;=-:=;:-+*ooooxX%Xo=:                               
+                           ;*xX%%#MM#Xo==--===-===-==-=+#W#x+-+*=-=--==-===--=:=**oo**x%Xx*;                           
+                      .-oX%%##WM%x*+-+++===++==++=+++++xXXxo=;;x++++=+++=++===+++-=-=**oxox%%Xo-.                      
+                  :+xX%##MW#Xx*=++*+++++**+************xx++=;:*o**********+***+++++*+*-=++oxXxxX%Xx+:                  
+              ;*xX%%#WM%o=-------=--==+++++++***ooooxxxxXx=;=x%xxxoooo****+++++=====-------;:=*oX%XX%Xx*;              
+             ;x%#@@@M#%XXXXXXXXXXXXXXXXXXXXXXXXXxXxXXXXXXX%%%XxxxxxxxxxxxxxxxoxoxoxxxxxxxxxxxxxxxX##X%XXx;             
+            *W@@@@@@@@WWWWWWWWWWMMMMMMMMM#######%%%%%%%%XXXXXXXxxxxxxxxoooooooooooooooxxxxxxXXXXXXXXXXXXXX*            
+            ;++X#XX++%XX++x%X*+*#xx++%XX++XXX++o%x*+*#xx++%xx+=XXx+=*%xo=+%xx==XXx+=x%x*++#xo++%Xx+=XXxx++;            
+              .o#**..Xxo:.*Xo;.-%**..%oo..Xxo:.+%*=.;#*o..Xox..oXx;.-#*=.:#*o..%xo..oXo-.;#**.:%ox..xxoo               
+               xMxX++#%%*+X#X*+oMxX++#XX++%%X*+x#Xo+*MxX++#XX++X%X++o#xo++#xX+=%XX+=x%X*=*#xx++#XX++%%Xx               
+               oWW@@@@@@@@@@WWWWWWWMMMMM####%%%%%XXXXxxxxoooo****++++====----;;;;;---===+++*****ooooooo*               
+               =XW@@WWWWWW#%WWWWWWWWWX%MWMMMMMMMo#MMMMM####*#########X*%%%%%%%%%xo%%#######xX#########o-               
+                .MWWM#%XX#+-W@WM#%XX#;*W@WM#XxX#:xWWWM%XxX%;%WWM#%XX%X;M@WM#%Xx#o=M@WM#%XX#=*W@WM#XxX#.                
+                 +WM%x*=*o. xWM%x+=o* .%WM%o+=x= =MW#Xo+=x--+WW#X*=+X=;*WM#x*=*x-;xWM%x+=*x;;%WM%o+=o+                 
+                  *WWM#%x.  .XWWM%%o   ;#WMM#%+  --MMMM##;.-;=WM###%;-;;*WM##%%;;;;XWWM%%X;;;;XWWM%%*                  
+                  |WM%III    IMM%III   |#MM#II|  ||WM#%II;.|||@M%%XI:||||WM%III||||IWW%III|||;%MM%II|                  
+                  |WMXIII    XMM%III   |MM#%II|  |IW#%%IIIIIII@#XXIII|||IWMXIII||||IMW%III||||%MM%II|                  
+                  |MMXIII    I#MX|I|   |##%%I||  |IW#%%II|:;:|W#XIIII|||IM#IIII||||I#MXIII||||%##X|I|                  
+                  IMMXIII    %MM%|II   |MM#%II|  |IW#%%II|   |@#XXIII|||IWMXIII||||XMMX|II||||#MM%|I|                  
+                  IMMXIII    %MM%|II   |W##%|I|  |I@#%%I||   |@#XXIII|||IWMIIII||||%MMX|II||||MM#%|I|                  
+                  IMMXIII.   #MMX|II   |W##%|I|  |X@#X%I||   |@#XIIIX|||IWMIIII||||%MMX|II||||MM#%|II                  
+                  I#MIIII.   ###X|II   |M#%X|II  |XW#XXI||   |W#IIIIX|||IMMIIII||||%#MI|II||||M##X|II                  
+                  XMWIIII.   M#MX|II   |W#%%|II  |X@#XXI||   |@MIIIIX|||XMMIIII||||#MMX|II||||W##X|II                  
+                  %MMIIII.  .M#MX|II   |@#%%|II  |%@#XXI||   |WMIIII%|||%MMIIII||||MMMX|II||||W##X|II                  
+                  %MMIIII:  .M#MX|II   |@#%%|II  |%@#XX|||   IWMIIII%|||%MMIIII||||M#MX|II||||W##X|II                  
+                  #MMIIII:  .W##X|II.  |@#%%|II  |%@#XX|||   IWMIII|%|||%MMIIII||||M#MI|II||||W##X|II                  
+                  ###IIII:  .W##I|II.  |@%%X|II  |%W#IX|II   IM#III|%|||##MIIII||||M##I|II||||W%%X|II                  
+                  M#MIIII;  :@##X|II.  |@#%X|II  |%@#IX|II   IWMIII|%|||#MMIIII||||W##I|II||||@#%X|II                  
+                  M#MIIII|  :@##X|II.  |@#%X|II  |#@#IX|II   IMMIII|%|||MMMIIII||||W##I|II||||@##X|II                  
+                  W#MIIII|  :@##I|II:  |@#%X|II  |#@#IX|II   XMMII||%|||MMMIIII||||W##I|II||||@#%X|II                  
+                  W#MIIII|  |@##I|II:  |@#%X|II. |#W#IX|II   %MMII|I%|||M#MIIII||||@##I|II||||@#%X|II                  
+                  W##IIII|  |@%%I|II:  |W%XX|II. |#M#II|II   %##II|I%|||M##IIIII|||@%#I|II||||W%%I|II                  
+                  @##IIII|  |@##I|II|  I@#XX|II. |MWMII|II   #MMII|I%|||W#MIIIII|||@##I|II||||@#%I|II                  
+                 .@##IIII|  |@#%I|II|  I@#XX|II. |MW#II|II   #MMII|I%|||W#MIIIII|||@##I|II|||I@#%I|II.                 
+               ::|@#MIIIII|||@##X|II|||I@#X%|XX||IMMMIX|XXIIIWMMII|I%I||@#MIIIII|||@##IIIII||I@#%X|XX|::               
+               X%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%X               
+             XxXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXox             
+          .**%XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX%o*           
+        .-=#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#=-.        
+        =o**o****o*********o******o*****o*******o**********************o**o**o**o***o**o*o***o**o****o**o**o*o=        
+        .===================-==-===-=====-========++++===========++++===================-===-=--====-=-=======.        
+                                                                                                                       
+                                                                                                                       
+                                                                                                                       
+                                                                                                                       
+                                                                                                                       

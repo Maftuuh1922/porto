@@ -1,0 +1,76 @@
+---
+const {art}=Astro.props;
+const n=(x:number)=>Array.from({length:x},(_,i)=>i);
+const plume=n(61).map(i=>i/60*2.99-2.81);
+const url=(s:string)=>`url(#${art}-${s})`;
+const marble=url('stone'),gold=url('bronze'),slate='#201d18',cream='#eadcc2',rust='#bf7950';
+---
+<svg class="hellas" viewBox="0 0 440 300" fill="none" stroke={cream} stroke-width="1" stroke-linejoin="round" aria-hidden="true">
+ <defs>
+  <linearGradient id={`${art}-stone`} x2="1" y2=".14">{['#807464','#fffae9','#dfd2b8','#ab9b80','#645c50','#312c24','#7f7057'].map((c,i)=><stop offset={i/6} stop-color={c}/>)}</linearGradient>
+  <radialGradient id={`${art}-bronze`} cx=".24" cy=".28" r=".84">{['#fff5d6','#c4a87c','#927249','#574328','#211e17','#64533c'].map((c,i)=><stop offset={i/5} stop-color={c}/>)}</radialGradient>
+  <pattern id={`${art}-key`} width="20" height="14" patternUnits="userSpaceOnUse"><path d="M0 2H16V12H6V7H11M0 2V12H2" stroke={cream} stroke-width="2"/></pattern>
+  <pattern id={`${art}-etch`} width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M0 0V5" stroke="#19140e" stroke-width="1.5"/></pattern>
+  <filter id={`${art}-dust`} x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="15" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+ </defs>
+ <g stroke="#856f50" stroke-width=".7" opacity=".55"><circle cx="220" cy="150" r="125"/><circle cx="220" cy="150" r="130" stroke-dasharray="1 5"/></g>
+ <g filter={url('dust')}>
+ {art==='labs' && <g>
+  <path d="M81 119H360V242H81Z" fill="#161411" stroke="none"/>
+  {n(7).map(i=><path d={`M${111+i*36} 122v122h18V122Z`} fill="#3b352c" stroke="#5c5140"/>)}
+  <path d="M186 240V143H254V240Z" stroke="#aa9169" stroke-width="5" fill="#0b0a09"/>
+  {n(8).map(i=><g transform={`translate(${80+i*40} 0)`}>
+   <path d="M-10 128L-13 242H13L10 128Z" fill={marble}/>
+   {n(8).map(j=><path d={`M${j*2.4-8.4} 130L${j*3.14-11} 241`} stroke={j%2?'#514633':'#fff5dc'} stroke-width={j%2?1.2:.6}/>)}
+   {n(4).map(j=><path d={`M-11 ${146+j*25}h22`} stroke="#3e3628" stroke-width=".6"/>)}
+   <path d="M-16 118H16Q16 126 10 129H-10Q-16 126 -16 118Z" fill={marble}/><path d="M-17 114H17V120H-17Z" fill={cream}/><path d="M-11 131H11M-11 134H11"/>
+  </g>)}
+  {n(4).map(i=><path d={`M${57-i*8} ${241+7*i}h${326+i*16}v7H${57-i*8}Z`} fill={i%2?'#736854':'#ada089'}/>)}
+  <path d="M58 88H382V115H58Z" fill={marble}/><path d="M57 90H383V106H57Z" fill={slate}/>
+  {n(17).map(i=><g transform={`translate(${60+i*19.5} 90)`}><path d="M0 0h8v16H0Z" fill={marble}/><path d="M2 1v13M6 1v13" stroke="#463c2b"/></g>)}
+  <path d="M47 87L220 29L393 87V92H47Z" fill={marble}/><path d="M70 83L220 36L370 83Z" fill={slate}/>
+  {n(25).map(i=><path d={`M220 80L${98+i*10} ${76-Math.min(i,24-i)*2.88}`} stroke="#aa9368"/>)}
+  <circle cx="220" cy="67" r="14" fill={gold}/><path d="M48 86H392M53 81L220 26L387 81" stroke-width="2.5"/>
+  <path d="M46 92H394V99H46Z" stroke="none" fill={url('etch')}/>
+ </g>}
+ {art==='agent' && <g transform="translate(8 -3) rotate(-9 220 150)">
+  <path d="M99 114 C143 -4 332 6 349 173L313 169C291 49 168 66 133 121Z" fill="#713b28" stroke={rust}/>
+  {plume.map((a,i)=><path d={`M${222+89*Math.cos(a)} ${152+85*Math.sin(a)}L${220+129*Math.cos(a)} ${152+118*Math.sin(a)}`} stroke={i%3?'#ba7450':'#e7b485'} stroke-width="1.8"/>)}
+  <path d="M126 96Q222 4 312 120L300 131Q226 36 142 111Z" fill={gold}/>
+  <path d="M132 151C119 116 158 77 211 75Q301 72 306 157L302 196L330 220L270 228L253 198L239 254L172 278L191 192Q214 172 182 169L164 175L149 217L134 220L141 178L128 170Z" fill={gold} stroke-width="2"/>
+  <path d="M139 172Q147 160 160 174L144 184Z M166 174Q201 147 214 174Q200 191 174 183Z" fill="#0b0b0b" stroke-width="2"/>
+  <path d="M173 267L199 200Q242 182 220 161Q208 147 177 153L141 164L148 140Q190 126 251 156L243 194L232 240Z" fill={url('etch')} stroke="#cfb98e"/>
+  <path d="M131 149Q167 117 217 137T305 148M138 139Q181 108 227 133T303 142M187 258L229 236L246 171M157 132Q168 101 205 85" stroke-width="2"/>
+  {n(10).map(i=><circle cx={259+i*5} cy={169+i*3} r="1.6" fill={cream}/>)}
+ </g>}
+ {art==='nalar' && <g transform="translate(220 150) rotate(8)">
+  <circle r="114" fill={gold} stroke-width="4"/><circle r="104" stroke-dasharray="2 5" stroke-width="4"/><circle r="97" fill="#503e2a"/>
+  <path d="M-36 61Q-63 6 -39 -28L-50 -67Q-19 -56 -6 -65L25 -76L28 -33Q49 6 25 40L40 80L-2 57Z" fill={gold} stroke-width="3"/>
+  {[-31,4].map(x=><g><circle cx={x} cy="-38" r="18" fill={slate} stroke-width="3"/><circle cx={x} cy="-38" r="10" stroke-width="4"/><circle cx={x-2} cy="-41" r="2" fill={cream}/></g>)}
+  <path d="M-21 -28L-12 -9L-5 -28M-34 68L-30 54M-20 71L-18 55M-6 71V55" stroke-width="4"/>
+  <path d="M-7 -5Q32 -25 23 60Q-7 44 -7 -5Z" fill={url('etch')}/>
+  {n(5).map(i=><path d={`M-42 ${i*10-8}q6 10 12 0q6 10 12 0`} stroke-width="2"/>)}
+  <text x="48" y="-34" fill={cream} stroke="none" font-family="serif" font-size="29">Α<tspan x="48" dy="35">Θ</tspan><tspan x="48" dy="35">Ε</tspan></text>
+  <path d="M-61 38Q-87 -4 -52 -54M-72 5Q-93 -5 -83 -24Q-67 -15 -72 5M-69 -20Q-79 -37 -67 -45Z" fill={cream}/>
+ </g>}
+ {art==='boxtop' && <g transform="translate(220 0)">
+  <path d="M-68 118H68L76 274H-76Z" fill={marble}/>
+  {n(11).map(i=><path d={`M${i*12-60} 272l${5-i} -126q5 -14 10 0l${i-5} 126`} fill={i < 6 ?'#948876':'#40372b'} stroke-width="1.4"/>)}
+  <path d="M-78 114H78V133H-78Z" fill={marble}/><path d="M-77 119H77M-77 126H77" stroke={slate} stroke-width="3"/>
+  <path d="M-110 52H110V101Q0 133 -110 101Z" fill={gold}/><path d="M-125 44H125V63H-125Z" fill={url('key')}/>
+  {[-1,1].map(s=><g transform={`translate(${s*92} 101) scale(${s} 1)`}><circle r="43" fill={marble}/><polyline points={n(150).map(i=>`${(39-i*.25)*Math.sin(i*.117)},${(39-i*.25)*-Math.cos(i*.117)}`).join(' ')} stroke="#2a221c" stroke-width="5"/><circle r="5" fill={cream}/></g>)}
+  {n(5).map(i=><ellipse cx={i*18-36} cy="94" rx="7" ry="12" fill={marble}/>)}
+  <path d="M-126 39H126M-126 63H126M-64 73H64" stroke-width="4"/>
+ </g>}
+ {art==='batik' && <g transform="translate(220 0)">
+  {[-1,1].map(s=><path transform={`scale(${s} 1)`} d="M35 69C114 11 117 117 68 131" stroke={rust} stroke-width="13"/>)}
+  <path d="M-52 32H52V44Q21 61 52 90C122 118 65 214 27 242L43 266H-43L-27 242C-65 214 -122 118 -52 90Q-21 61 -52 44Z" fill="#161514" stroke={rust} stroke-width="3"/>
+  <path d="M-40 53H40V77H-40ZM-64 111Q0 133 64 111L58 168Q0 189 -58 168Z" fill={rust} stroke="none"/>
+  <path d="M-40 55H40V70H-40ZM-63 175H63V196H-63Z" fill={url('key')} stroke={rust}/>
+  {n(9).map(i=><path transform={`translate(${i*13-52} 151) rotate(${(i-4)*5})`} d="M0 13Q-13 0 0 -18Q13 0 0 13Z" fill={slate} stroke="none"/>)}
+  {n(9).map(i=><path d={`M${i*9-36} 203l${(4-i)*3} 29L${i*9-28} 203Z`} fill={rust} stroke="none"/>)}
+  <path d="M-51 42H51M-39 82H39M-62 105Q0 124 62 105M-27 242H27M-35 257H35" stroke={rust} stroke-width="5"/>
+ </g>}
+ </g>
+</svg>
+<style>.hellas{display:block;width:100%;height:100%;transition:transform .65s ease-out}@media(hover:hover) and (prefers-reduced-motion:no-preference){:global(.bento-tile:hover) .hellas{transform:translateY(-2%) scale(1.04)}}</style>
