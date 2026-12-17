@@ -146,7 +146,6 @@ export function singularity(c:Brush,scale:number,t:number,tilt:number,star=0){
  c.save();c.scale(scale,scale);c.rotate(tilt);c.globalAlpha=1
  c.fillStyle='#000';c.beginPath();c.arc(0,0,43.8,0,tau);c.fill()
  c.globalCompositeOperation='lighter';c.globalAlpha=.84+.05*Math.sin(t*1.6);c.drawImage(bloom,-245,-110,490,220)
- if(star>0){c.save();c.rotate(-tilt*.83);stellar(c,t,star);c.restore()}
  // Continuous material flow, with slower speeds on the outer lanes.
  bands.forEach((path,j)=>{
   const front=j>=13,back=j<8,mid=back?3:front?16:10,f=abs(mid-j)
@@ -172,5 +171,6 @@ export function singularity(c:Brush,scale:number,t:number,tilt:number,star=0){
   }
  }
  c.globalAlpha=.8;c.strokeStyle='#fff4cc';c.lineWidth=1.05;c.beginPath();c.arc(0,0,43.1,0,tau);c.stroke()
+ if(star>0){c.save();c.rotate(-tilt*.83);stellar(c,t,star);c.restore()}
  c.restore()
 }
